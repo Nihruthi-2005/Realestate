@@ -1,0 +1,1721 @@
+/*-----------------------------------*\
+  #style.css
+\*-----------------------------------*/
+
+/**
+ * copyright 2022 codewithsadee
+ */
+
+
+
+
+
+/*-----------------------------------*\
+  #CUSTOM PROPERTY
+\*-----------------------------------*/
+
+:root {
+
+  /**
+   * colors
+   */
+
+  --primary-color: hsl(220, 80%, 45%); /* A vibrant blue */
+  --secondary-color: hsl(35, 90%, 55%); /* A warm orange-yellow */
+  --accent-color: hsl(160, 60%, 40%);  /* A refreshing green */
+
+  --text-dark: hsl(210, 10%, 20%);    /* Dark charcoal for main text */
+  --text-light: hsl(210, 5%, 45%);    /* Lighter grey for secondary text */
+  --background-light: hsl(0, 0%, 98%); /* Very light off-white background */
+  --background-medium: hsl(210, 10%, 93%); /* Slightly darker background for sections */
+  --border-color: hsl(210, 10%, 85%);  /* Light grey for borders */
+
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(0, 0%, 0%);
+
+  /* Status/Feedback colors (optional, but good to have) */
+  --success-color: hsl(120, 60%, 40%);
+  --warning-color: hsl(45, 90%, 50%);
+  --error-color: hsl(0, 70%, 50%);
+
+
+  /**
+   * typography
+   */
+
+  --ff-primary: "Inter", sans-serif; /* A modern sans-serif font */
+  --ff-secondary: "Roboto", sans-serif; /* Another versatile sans-serif */
+
+  --fs-heading-1: 3rem;   /* For main titles */
+  --fs-heading-2: 2.25rem;
+  --fs-heading-3: 1.75rem;
+  --fs-heading-4: 1.25rem;
+  --fs-body-large: 1.125rem;
+  --fs-body-medium: 1rem;
+  --fs-body-small: 0.875rem;
+  --fs-caption: 0.75rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /**
+   * transition
+   */
+
+  --transition-speed: 0.3s ease-in-out;
+
+  /**
+   * spacing
+   */
+
+  --spacing-xxl: 80px;
+  --spacing-xl: 60px;
+  --spacing-lg: 40px;
+  --spacing-md: 24px;
+  --spacing-sm: 16px;
+  --spacing-xs: 8px;
+  --spacing-xxs: 4px;
+
+  /**
+   * shadow
+   */
+
+  --shadow-light: 0 4px 12px hsla(210, 10%, 20%, 0.08);
+  --shadow-medium: 0 8px 24px hsla(210, 10%, 20%, 0.12);
+  --shadow-heavy: 0 16px 40px hsla(210, 10%, 20%, 0.18);
+
+  /**
+   * border-radius
+   */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-circle: 50%;
+}
+
+
+
+
+/*-----------------------------------*\
+ /*-----------------------------------*/
+/* #RESET */
+/*-----------------------------------*/
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+li { list-style: none; }
+
+a { text-decoration: none; }
+
+a,
+img,
+span,
+button,
+ion-icon { display: block; }
+
+button {
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+address { font-style: normal; }
+
+ion-icon { pointer-events: none; }
+
+html {
+  /* Changed to new primary font variable */
+  font-family: var(--ff-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Changed to new background color variable */
+  background: var(--background-light);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: var(--spacing-sm); /* Using a spacing variable for consistency */
+  height: var(--spacing-xs); /* Using a spacing variable for consistency */
+}
+
+::-webkit-scrollbar-track { background: var(--background-light); } /* Changed to new background color variable */
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-light); /* Changed to a suitable grey from new palette */
+  border-left: var(--spacing-xxs) solid var(--background-light); /* Changed to new background color variable */
+}
+
+
+/*-----------------------------------*/
+/* #REUSED STYLE */
+/*-----------------------------------*/
+
+.container { padding-inline: var(--spacing-sm); } /* Changed to a spacing variable */
+
+button, a { transition: var(--transition-speed); } /* Changed to new transition variable */
+
+.h1,
+.h2,
+.h3 {
+  color: var(--text-dark); /* Changed to new dark text color variable */
+  font-family: var(--ff-secondary); /* Changed to new secondary font variable */
+  line-height: 1.3;
+}
+
+.h1 {
+  font-size: var(--fs-heading-1); /* Changed to new heading font size variable */
+  line-height: 1;
+}
+
+.h2 { font-size: var(--fs-heading-2); } /* Changed to new heading font size variable */
+
+.h3 {
+  font-size: var(--fs-heading-4); /* Changed to new heading font size variable */
+  font-weight: var(--font-weight, var(--fw-bold)); /* Used new bold font weight variable */
+}
+
+.h3 > a { color: inherit; }
+
+.btn {
+  position: relative;
+  background: var(--primary-color); /* Changed to new primary color variable */
+  color: var(--white);
+  font-family: var(--ff-secondary); /* Changed to new secondary font variable */
+  font-size: var(--fs-body-small); /* Changed to new body font size variable */
+  text-transform: var(--text-transform, capitalize);
+  border: 1px solid var(--primary-color); /* Changed to new primary color variable */
+  padding: var(--spacing-sm) var(--spacing-md); /* Changed to new spacing variables */
+  z-index: 1;
+  border-radius: var(--radius-sm); /* Added border-radius */
+}
+
+.btn:is(:hover, :focus) {
+  background: var(--text-dark); /* Changed to new dark text color variable */
+  color: var(--white); /* Typically, button text stays white on hover if background goes dark */
+  border-color: var(--text-dark); /* Changed to new dark text color variable */
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: var(--secondary-color); /* Changed to new secondary color variable for the hover effect */
+  transition: var(--transition-speed); /* Changed to new transition variable */
+  z-index: -1;
+  border-radius: var(--radius-sm); /* Added border-radius to pseudo-element */
+}
+
+.btn:is(:hover, :focus)::before { width: 100%; }
+
+.w-100 { width: 100%; }
+
+.section-subtitle {
+  color: var(--secondary-color); /* Changed to new secondary color variable */
+  font-size: var(--fs-body-small); /* Changed to new body font size variable */
+  font-weight: var(--fw-semibold); /* Used new semibold font weight variable */
+  padding: var(--spacing-xxs) var(--spacing-md); /* Changed to new spacing variables */
+  background: hsla(35, 90%, 55%, 0.1); /* Adjusted HSL to match secondary-color */
+  width: max-content;
+  border-radius: 50px;
+  margin-inline: auto;
+  margin-bottom: var(--spacing-sm); /* Changed to new spacing variable */
+}
+
+.section-title {
+  text-align: var(--text-align, center);
+  margin-bottom: var(--margin-bottom, var(--spacing-xl)); /* Changed to a new spacing variable */
+}
+
+.card-badge {
+  background: var(--text-dark); /* Changed to new dark text color variable */
+  color: var(--white);
+  font-size: var(--fs-caption); /* Changed to new caption font size variable */
+  text-transform: uppercase;
+  position: absolute;
+  top: var(--spacing-sm); /* Changed to new spacing variable */
+  right: var(--spacing-sm); /* Changed to new spacing variable */
+  padding: var(--spacing-xxs) var(--spacing-sm); /* Changed to new spacing variables */
+  border-radius: var(--radius-sm); /* Added border-radius */
+}
+
+.card-badge.green { background: var(--accent-color); } /* Changed to new accent color variable */
+
+.card-badge.orange { background: var(--secondary-color); } /* Changed to new secondary color variable */
+
+.has-scrollbar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm); /* Changed to new spacing variable */
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--spacing-sm)); /* Adjusted calculation with new spacing variable */
+  padding-inline: var(--spacing-sm); /* Changed to new spacing variable */
+  scroll-padding-left: var(--spacing-sm); /* Changed to new spacing variable */
+  padding-bottom: var(--spacing-xl); /* Changed to a larger spacing variable for scrollbar visibility */
+  scroll-snap-type: inline mandatory;
+}
+
+.has-scrollbar > li {
+  min-width: 100%;
+  scroll-snap-align: start;
+}
+
+.has-scrollbar::-webkit-scrollbar-track {
+  background: var(--background-medium); /* Changed to a suitable background color from new palette */
+  outline: var(--spacing-xxs) solid var(--border-color); /* Changed to new border color variable */
+  border-radius: var(--radius-md); /* Changed to new radius variable */
+}
+
+.has-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--primary-color); /* Changed to primary color for distinct scrollbar thumb */
+  border: 1px solid var(--background-medium); /* Changed to new background color variable */
+  border-radius: var(--radius-md); /* Changed to new radius variable */
+}
+
+.has-scrollbar::-webkit-scrollbar-button { width: 15%; }
+
+
+
+/*-----------------------------------*/
+/* #HEADER */
+/*-----------------------------------*/
+
+.header {
+  position: relative;
+  z-index: 2; /* Keeping z-index as per your provided code */
+  /* If you experience issues with elements outside the header overlapping it,
+     consider increasing this z-index (e.g., to 10 or higher). */
+}
+
+.header-top {
+  background: var(--text-dark);
+  padding-block: var(--spacing-sm);
+  position: relative; /* Crucial for z-index to work */
+  z-index: 102; /* Ensures header-top is always on top of header-bottom */
+}
+
+.header-top .container,
+.header-top-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-top .container { gap: var(--spacing-xs) var(--spacing-md); }
+
+.header-top-list { gap: var(--spacing-sm); }
+
+.header-top-link {
+  color: var(--white);
+  font-size: var(--fs-body-small);
+  font-weight: var(--fw-bold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xxs);
+}
+
+.header-top-link:is(:hover, :focus) { color: var(--secondary-color); }
+
+.header-top-link ion-icon {
+  color: var(--secondary-color);
+  font-size: 15px;
+  --ionicon-stroke-width: 60px;
+}
+
+.header-top .wrapper,
+.header-top-social-list {
+  display: flex;
+  align-items: center;
+}
+
+.header-top .wrapper { gap: var(--spacing-md); }
+
+.header-top-social-list { gap: var(--spacing-xs); }
+
+.header-top-social-link {
+  color: var(--white);
+  font-size: 15px;
+}
+
+.header-top-social-link:is(:hover, :focus) {
+    color: var(--secondary-color);
+}
+
+.header-top-btn {
+  background: var(--accent-color);
+  color: var(--white);
+  font-size: var(--fs-body-small);
+  font-weight: var(--fw-bold);
+  padding: var(--spacing-xxs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-speed);
+}
+
+.header-top-btn:is(:hover, :focus) {
+  background: var(--primary-color);
+}
+
+.header-bottom {
+  background: var(--white);
+  padding-block: var(--spacing-md);
+  box-shadow: var(--shadow-light);
+  position: relative; /* Crucial for z-index to work consistently */
+  z-index: 101; /* Lower than header-top, but higher than normal content */
+}
+
+.header-bottom .logo img { margin-inline: auto; }
+
+.navbar {
+  background: var(--white);
+  position: fixed;
+  top: 0;
+  left: -310px;
+  max-width: 300px;
+  width: 100%;
+  height: 100%;
+  box-shadow: var(--shadow-medium);
+  z-index: 5; /* This z-index is relative to its own stacking context */
+  padding: var(--spacing-xl) var(--spacing-md);
+  visibility: hidden;
+  transition: 0.15s ease-in;
+}
+
+.navbar.active {
+  visibility: visible;
+  transform: translateX(310px);
+  transition: var(--transition-speed);
+}
+
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-md);
+}
+
+.navbar-top .logo img { width: 200px; }
+
+.nav-close-btn ion-icon {
+  font-size: 20px;
+  --ionicon-stroke-width: 45px;
+  padding: var(--spacing-xxs);
+  color: var(--text-light);
+}
+
+.nav-close-btn:is(:hover, :focus) ion-icon {
+    color: var(--primary-color);
+}
+
+.navbar-link {
+  color: var(--text-dark);
+  font-size: var(--fs-body-medium);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  padding-block: var(--spacing-sm);
+}
+
+.navbar-link:is(:hover, :focus) { color: var(--primary-color); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: hsla(0, 0%, 0%, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition-speed);
+  z-index: 4; /* This z-index is relative to its own stacking context */
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.header-bottom-actions {
+  background: var(--white);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  padding-block: var(--spacing-sm) var(--spacing-xs);
+  box-shadow: var(--shadow-medium);
+  z-index: 3; /* This z-index is relative to its own stacking context */
+}
+
+.header-bottom-actions-btn ion-icon {
+  color: var(--text-dark);
+  font-size: 20px;
+  margin-inline: auto;
+  margin-bottom: var(--spacing-xxs);
+  --ionicon-stroke-width: 40px;
+  transition: var(--transition-speed);
+}
+
+.header-bottom-actions-btn:is(:hover, :focus) ion-icon { color: var(--primary-color); }
+
+.header-bottom-actions-btn span {
+  color: var(--text-light);
+  font-family: var(--ff-secondary);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+}
+
+/*-----------------------------------*/
+/* #MEDIA QUERIES - Header Specific Adjustments */
+/*-----------------------------------*/
+
+@media (min-width: 1200px) {
+  /*
+   * FIX FOR "header-top gon behind header-bottom"
+   *
+   * The issue stemmed from `header-bottom` being `position: absolute` with `bottom: 0`
+   * within the parent `.header`. This caused it to sit at the bottom of the `.header`
+   * and potentially overlap `header-top` due to z-index.
+   *
+   * Solution: We now explicitly position `header-bottom` relative to the `top`
+   * of its parent, directly below `header-top`.
+   */
+  .header-bottom {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    /* Set this `top` value to the exact height of your `.header-top` element.
+       You might need to inspect it in your browser's developer tools.
+       Example: If header-top is 50px tall (including padding), set `top: 50px;`.
+       If you have a CSS variable for header-top height, use it here. */
+    top: 50px; /* <--- ADJUST THIS VALUE as needed based on your header-top's actual height */
+    z-index: 101; /* Keeps it below header-top (102) in this absolute context */
+  }
+
+  .header.active .header-bottom {
+    position: fixed; /* When active, it becomes fixed to the viewport */
+    bottom: auto;
+    top: 0; /* It animates to the very top of the viewport */
+    padding-block: var(--spacing-md);
+    box-shadow: var(--shadow-heavy);
+    animation: slideDown var(--transition-speed) forwards;
+    z-index: 999; /* Highest z-index to ensure it's on top of all content when fixed */
+  }
+
+  /* Corrected slideDown animation:
+     Animates the `header-bottom` from an initial position (e.g., just above the viewport, -94px)
+     down to `top: 0` when it becomes fixed. */
+  @keyframes slideDown {
+    0% { transform: translateY(-94px); } /* Assuming -94px is its initial hidden position */
+    100% { transform: translateY(0); } /* Animate to its final visible position at top: 0 */
+  }
+}
+
+/*-----------------------------------*/
+/* #HERO */
+/*-----------------------------------*/
+
+.hero {
+  background: var(--background-light); /* Changed to new light background color */
+  padding-block: var(--spacing-xxl); /* Changed to new extra-extra-large spacing variable */
+}
+
+.hero-content { margin-bottom: var(--spacing-xl); } /* Changed to new extra-large spacing variable */
+
+.hero-subtitle {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--spacing-xxs); /* Changed to new extra-extra-small spacing variable */
+  margin-bottom: var(--spacing-md); /* Changed to new medium spacing variable */
+}
+
+.hero-subtitle ion-icon { color: var(--primary-color); } /* Changed to new primary color */
+
+.hero-subtitle span {
+  color: var(--text-dark); /* Changed to new dark text color */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  font-weight: var(--fw-bold); /* Changed to new bold font weight */
+}
+
+.hero-title { margin-bottom: var(--spacing-md); } /* Changed to new medium spacing variable */
+
+.hero-text {
+  color: var(--text-light); /* Changed to new light text color */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  line-height: 1.8;
+  padding-left: var(--spacing-sm); /* Changed to new small spacing variable */
+  border-left: 1px solid var(--border-color); /* Added new border-color variable */
+  margin-bottom: var(--spacing-lg); /* Changed to new large spacing variable */
+}
+
+
+
+/*-----------------------------------*/
+/* #ABOUT */
+/*-----------------------------------*/
+
+.about { padding-block: var(--spacing-xxl); } /* Changed to new XXL spacing variable */
+
+.about-banner {
+  position: relative;
+  margin-bottom: var(--spacing-lg); /* Changed to new large spacing variable */
+}
+
+.about-banner > img {
+  max-width: max-content;
+  width: 100%;
+  border-radius: var(--radius-md); /* Added border-radius for consistency */
+  box-shadow: var(--shadow-light); /* Added subtle shadow */
+}
+
+.about-banner .abs-img {
+  position: absolute;
+  bottom: var(--spacing-xl); /* Changed to new extra-large spacing variable */
+  left: var(--spacing-sm); /* Changed to new small spacing variable */
+  width: 50%;
+  border-radius: var(--radius-sm); /* Changed to new small radius variable */
+  box-shadow: var(--shadow-medium); /* Added a more prominent shadow */
+}
+
+.about .section-subtitle { margin-inline: 0; }
+
+.about .section-title {
+  --text-align: left;
+  --margin-bottom: var(--spacing-sm); /* Changed to new small spacing variable */
+}
+
+.about-text {
+  color: var(--text-light); /* Changed to new light text color variable */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  line-height: 1.7;
+  margin-bottom: var(--spacing-lg); /* Changed to new large spacing variable */
+}
+
+.about-list { margin-bottom: var(--spacing-lg); } /* Changed to new large spacing variable */
+
+.about-item {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--spacing-xs); /* Changed to new extra-small spacing variable */
+  margin-bottom: var(--spacing-sm); /* Changed to new small spacing variable */
+}
+
+.about-item-icon {
+  background: var(--background-medium); /* Changed to a suitable background color from the new palette */
+  height: 45px; /* Keep fixed if specific icon container size */
+  min-width: 45px; /* Keep fixed if specific icon container size */
+  border-radius: var(--radius-circle); /* Changed to new circle radius variable */
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-xxs); /* Added a very subtle shadow */
+}
+
+.about-item-icon ion-icon {
+  color: var(--accent-color); /* Changed to new accent color variable */
+  font-size: 18px; /* Keep fixed if specific icon size */
+}
+
+.about-item-text {
+  color: var(--text-dark); /* Changed to new dark text color variable */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  font-weight: var(--fw-medium); /* Added medium font weight for emphasis */
+}
+
+.about .callout {
+  background: var(--background-medium); /* Changed to new background color */
+  color: var(--text-dark); /* Changed to new dark text color variable */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  font-weight: var(--fw-medium); /* Changed to new medium font weight */
+  line-height: 1.8;
+  padding: var(--spacing-md) var(--spacing-lg); /* Changed to new spacing variables */
+  border-left: 4px solid var(--primary-color); /* Changed to new primary color variable */
+  margin-bottom: var(--spacing-lg); /* Changed to new large spacing variable */
+  border-radius: var(--radius-sm); /* Added border-radius */
+}
+
+.about .btn {
+  max-width: max-content;
+  --text-transform: uppercase;
+  font-weight: var(--fw-semibold); /* Added semibold font weight for button */
+}
+
+
+/*-----------------------------------*/
+/* #SERVICE */
+/*-----------------------------------*/
+
+.service {
+  background: var(--background-light); /* Changed to new light background color variable */
+  padding-block: var(--spacing-xxl); /* Changed to new extra-extra-large spacing variable */
+}
+
+.service-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-lg); /* Changed to new large spacing variable */
+}
+
+.service-card {
+  position: relative;
+  background: var(--white);
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md); /* Changed to new spacing variables */
+  box-shadow: var(--shadow-medium); /* Changed to new medium shadow variable */
+  border-radius: var(--radius-md); /* Added border-radius for softer corners */
+  overflow: hidden; /* Ensures the ::after pseudo-element is clipped */
+}
+
+.service-card .card-icon {
+  width: max-content;
+  margin-inline: auto;
+  margin-bottom: var(--spacing-md); /* Changed to new medium spacing variable */
+}
+
+.service-card .card-title { margin-bottom: var(--spacing-sm); } /* Changed to new small spacing variable */
+
+.service-card .card-title > a { color: inherit; } /* Ensure link color inherits from title */
+
+.service-card .card-title > a:is(:hover, :focus) { color: var(--primary-color); } /* Changed to new primary color for hover */
+
+.service-card .card-text {
+  color: var(--text-light); /* Changed to new light text color variable */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md); /* Changed to new medium spacing variable */
+}
+
+.service-card .card-link {
+  color: var(--text-light); /* Changed to a suitable light text color from new palette */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  font-weight: var(--fw-semibold); /* Changed to new semibold font weight */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xxs); /* Changed to new extra-extra-small spacing variable */
+}
+
+.service-card:is(:hover, :focus) .card-link { color: var(--primary-color); } /* Changed to new primary color for hover */
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 4px; /* Keep fixed if specific border thickness */
+  background: var(--primary-color); /* Changed to new primary color variable */
+  transition: var(--transition-speed); /* Changed to new transition variable */
+}
+
+.service-card:is(:hover, :focus)::after { width: 100%; }
+
+/*-----------------------------------*/
+/* #PROPERTY */
+/*-----------------------------------*/
+
+.property { padding-block: var(--spacing-xxl); } /* Changed to new XXL spacing variable */
+
+.property-card {
+  border: 1px solid var(--border-color); /* Changed to new border color variable */
+  box-shadow: var(--shadow-medium); /* Changed to new medium shadow variable */
+  border-radius: var(--radius-md); /* Added border-radius for consistency */
+  overflow: hidden; /* Ensures image and pseudo-elements are clipped */
+}
+
+.property-card .card-banner {
+  position: relative;
+  aspect-ratio: 2 / 1.5;
+  overflow: hidden;
+}
+
+.property-card .card-banner a { height: 100%; }
+
+.property-card .card-banner img {
+  height: 100%;
+  width: 100%; /* Ensure image fills container */
+  object-fit: cover;
+  transition: var(--transition-speed); /* Changed to new transition variable */
+}
+
+.property-card:hover .card-banner img { transform: scale(1.1); }
+
+.property-card .card-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, hsla(0, 0%, 0%, 0.95), transparent 30%); /* Keep dark overlay effect */
+  pointer-events: none;
+  z-index: 1;
+}
+
+.property-card .banner-actions {
+  position: absolute;
+  bottom: var(--spacing-sm); /* Changed to new small spacing variable */
+  left: var(--spacing-sm); /* Changed to new small spacing variable */
+  right: var(--spacing-sm); /* Changed to new small spacing variable */
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-xs); /* Changed to new spacing variables */
+  z-index: 1;
+}
+
+.banner-actions-btn {
+  color: var(--white);
+  font-size: var(--fs-body-small); /* Changed to new body small font size variable */
+  line-height: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-xxs); /* Changed to new extra-extra-small spacing variable */
+}
+
+.banner-actions-btn ion-icon { font-size: 16px; } /* Keep fixed if specific icon size */
+
+.banner-actions-btn:first-child { margin-right: auto; }
+
+.banner-actions-btn:is(:hover, :focus) { color: var(--secondary-color); } /* Changed to new secondary color for hover */
+
+.property-card .card-content {
+  padding: var(--spacing-lg) var(--spacing-sm) var(--spacing-sm); /* Changed to new spacing variables */
+  border-bottom: 1px solid var(--border-color); /* Changed to new border color variable */
+}
+
+.card-price {
+  color: var(--primary-color); /* Changed to new primary color variable */
+  font-family: var(--ff-secondary); /* Changed to new secondary font family variable */
+  font-size: var(--fs-body-small); /* Changed to new body small font size variable */
+  margin-bottom: var(--spacing-xxs); /* Changed to new extra-extra-small spacing variable */
+}
+
+.card-price strong {
+  font-size: var(--fs-heading-4); /* Changed to new heading 4 font size variable */
+  font-weight: var(--fw-semibold); /* Changed to new semibold font weight variable */
+}
+
+.property-card .card-title {
+  --font-weight: var(--fw-semibold); /* Changed to new semibold font weight variable */
+  margin-bottom: var(--spacing-sm); /* Changed to new small spacing variable */
+}
+
+.property-card .card-title > a:is(:hover, :focus) { color: var(--primary-color); } /* Changed to new primary color for hover */
+
+.property-card .card-text {
+  color: var(--text-light); /* Changed to new light text color variable */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size variable */
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md); /* Changed to new medium spacing variable */
+}
+
+.property-card .card-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--spacing-sm); /* Changed to new small spacing variable */
+}
+
+.property-card .card-item {
+  padding-block: var(--spacing-xxs); /* Changed to new extra-extra-small spacing variable */
+  color: var(--text-light); /* Changed to new light text color variable */
+  font-size: var(--fs-body-small); /* Changed to new body small font size variable */
+}
+
+.property-card .card-item:not(:last-child) {
+  padding-right: var(--spacing-sm); /* Changed to new small spacing variable */
+  border-right: 1px solid var(--border-color); /* Changed to new border color variable */
+  margin-right: var(--spacing-md); /* Changed to new medium spacing variable */
+}
+
+.property-card .card-item :is(strong, ion-icon) { display: inline-block; }
+
+.property-card .card-item ion-icon {
+  margin-left: 2px; /* Keep fixed */
+  margin-bottom: -2px; /* Keep fixed */
+  color: var(--primary-color); /* Added color to icons */
+}
+
+.property-card .card-item span { margin-top: var(--spacing-xxs); } /* Changed to new extra-extra-small spacing variable */
+
+.card-footer {
+  padding: var(--spacing-sm); /* Changed to new small spacing variable */
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm); /* Changed to new small spacing variable */
+}
+
+.card-author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs); /* Changed to new extra-small spacing variable */
+}
+
+.author-avatar {
+  width: 40px; /* Keep fixed if specific avatar size */
+  height: 40px; /* Keep fixed if specific avatar size */
+  overflow: hidden;
+  border-radius: var(--radius-circle); /* Changed to new circle radius variable */
+  box-shadow: var(--shadow-xxs); /* Added subtle shadow */
+}
+
+.author-name > a {
+  color: var(--text-dark); /* Changed to new dark text color variable */
+  font-family: var(--ff-secondary); /* Changed to new secondary font family variable */
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size variable */
+  font-weight: var(--fw-semibold); /* Changed to new semibold font weight variable */
+  margin-bottom: 3px; /* Keep fixed if specific */
+}
+
+.author-name > a:is(:hover, :focus) { color: var(--primary-color); } /* Changed to new primary color for hover */
+
+.author-title {
+  color: var(--text-light); /* Changed to new light text color variable */
+  font-size: var(--fs-caption); /* Changed to new caption font size variable */
+}
+
+.card-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs); /* Changed to new extra-small spacing variable */
+}
+
+.card-footer-actions-btn {
+  background: var(--background-medium); /* Changed to new medium background color variable */
+  color: var(--text-light); /* Changed to new light text color variable */
+  width: 35px; /* Keep fixed if specific button size */
+  height: 35px; /* Keep fixed if specific button size */
+  display: grid;
+  place-items: center;
+  font-size: 18px; /* Keep fixed if specific icon size */
+  border-radius: var(--radius-sm); /* Added border-radius */
+  transition: var(--transition-speed); /* Ensure transition is applied */
+}
+
+.card-footer-actions-btn:is(:hover, :focus) {
+  background: var(--primary-color); /* Changed to new primary color for hover */
+  color: var(--white);
+}
+
+
+/*-----------------------------------*/
+/* #FEATURES */
+/*-----------------------------------*/
+
+.features {
+  background: var(--background-light); /* Changed to new light background color variable */
+  padding-block: var(--spacing-xxl); /* Changed to new extra-extra-large spacing variable */
+}
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xl) var(--spacing-md); /* Changed to new spacing variables */
+}
+
+.features-list > li { width: calc(50% - var(--spacing-xs)); } /* Adjusted calc to use spacing variable */
+
+.features-card {
+  position: relative;
+  background: var(--white);
+  padding: var(--spacing-lg) var(--spacing-sm); /* Changed to new spacing variables */
+  border-radius: var(--radius-lg); /* Changed to new large radius variable */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xs); /* Changed to new extra-small spacing variable */
+  box-shadow: var(--shadow-light); /* Changed to new light shadow variable */
+  transition: var(--transition-speed); /* Applied new transition variable */
+}
+
+.features-card:is(:hover, :focus) { background: var(--primary-color); } /* Changed to new primary color for hover */
+
+.features-card .card-icon {
+  background: var(--background-medium); /* Changed to a suitable background color from new palette */
+  color: var(--primary-color); /* Changed to new primary color */
+  width: 60px; /* Keep fixed if specific icon container size */
+  height: 60px; /* Keep fixed if specific icon container size */
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-circle); /* Changed to new circle radius variable */
+  font-size: 28px; /* Keep fixed if specific icon size */
+  transition: var(--transition-speed); /* Applied new transition variable */
+}
+
+.features-card:is(:hover, :focus) .card-icon {
+    background: var(--white); /* Icon background changes to white on card hover */
+    color: var(--primary-color); /* Icon color remains primary on card hover */
+}
+
+.features-card .card-icon ion-icon { --ionicon-stroke-width: 20px; } /* Specific Ionicon property */
+
+.features-card .card-title {
+  color: var(--text-dark); /* Changed to new dark text color variable */
+  font-family: var(--ff-secondary); /* Changed to new secondary font family variable */
+  font-size: var(--fs-body-small); /* Changed to new body small font size variable */
+  font-weight: var(--fw-semibold); /* Changed to new semibold font weight variable */
+  text-align: center;
+  transition: var(--transition-speed); /* Applied new transition variable */
+}
+
+.features-card:is(:hover, :focus) .card-title { color: var(--white); } /* Title text changes to white on card hover */
+
+.features-card .card-btn {
+  background: var(--white);
+  color: var(--text-light); /* Changed to new light text color variable */
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 40px; /* Keep fixed if specific button size */
+  height: 40px; /* Keep fixed if specific button size */
+  display: grid;
+  place-items: center;
+  font-size: 20px; /* Keep fixed if specific icon size */
+  border-radius: var(--radius-circle); /* Changed to new circle radius variable */
+  box-shadow: var(--shadow-light); /* Changed to new light shadow variable */
+  transition: var(--transition-speed); /* Applied new transition variable */
+}
+
+.features-card:is(:hover, :focus) .card-btn {
+    color: var(--primary-color); /* Button icon color changes to primary on card hover */
+    box-shadow: var(--shadow-medium); /* Add a slightly stronger shadow on hover */
+}
+
+
+
+/*-----------------------------------*/
+/* #BLOG */
+/*-----------------------------------*/
+
+.blog { padding-block: var(--spacing-xxl); } /* Changed to new XXL spacing variable */
+
+.blog-card {
+  box-shadow: var(--shadow-medium); /* Changed to new medium shadow variable */
+  border-radius: var(--radius-md); /* Added border-radius for consistency */
+  overflow: hidden; /* Ensures image is clipped */
+  background: var(--white); /* Ensure card background is white */
+}
+
+.blog-card .card-banner {
+  overflow: hidden;
+  aspect-ratio: 2 / 1.5;
+}
+
+.blog-card .card-banner img {
+  height: 100%;
+  width: 100%; /* Ensure image fills container */
+  object-fit: cover;
+  transition: var(--transition-speed); /* Changed to new transition variable */
+}
+
+.blog-card:is(:hover, :focus) .card-banner img { transform: scale(1.1); }
+
+.blog-content { padding: var(--spacing-lg); } /* Changed to new large spacing variable */
+
+.blog-card .card-meta-list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs); /* Changed to new extra-small spacing variable */
+  margin-bottom: var(--spacing-sm); /* Changed to new small spacing variable */
+}
+
+.blog-card :is(.card-meta-link, .publish-date) {
+  color: var(--text-light); /* Changed to new light text color variable */
+  font-size: var(--fs-caption); /* Changed to new caption font size variable */
+  font-weight: var(--fw-semibold); /* Changed to new semibold font weight variable */
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxs); /* Changed to new extra-extra-small spacing variable */
+  transition: var(--transition-speed); /* Changed to new transition variable */
+}
+
+.blog-card :is(.card-meta-link, .publish-date) ion-icon { color: var(--secondary-color); } /* Changed to new secondary color */
+
+.blog-card .card-meta-link:is(:hover, :focus) { color: var(--primary-color); } /* Changed to new primary color for hover */
+
+.blog-title {
+  font-size: var(--fs-heading-4); /* Changed to new heading 4 font size variable */
+  --font-weight: var(--fw-semibold); /* Changed to new semibold font weight variable */
+  line-height: 1.3; /* Added for better readability */
+}
+
+.blog-card .blog-title:is(:hover, :focus) { color: var(--primary-color); } /* Changed to new primary color for hover */
+
+.blog-content-bottom {
+  padding-top: var(--spacing-md); /* Changed to new medium spacing variable */
+  border-top: 1px solid var(--border-color); /* Changed to new border color variable */
+  margin-top: var(--spacing-md); /* Changed to new medium spacing variable */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.blog-card .read-more-btn {
+  color: var(--primary-color); /* Changed to new primary color variable */
+  font-size: var(--fs-caption); /* Changed to new caption font size variable */
+  font-weight: var(--fw-bold); /* Changed to new bold font weight variable */
+  text-transform: uppercase;
+  transition: var(--transition-speed); /* Added transition for hover effect */
+}
+
+.blog-card .read-more-btn:is(:hover, :focus) {
+    color: var(--secondary-color); /* Added hover effect for read more button */
+}
+
+
+
+
+/*-----------------------------------*/
+/* #CTA */
+/*-----------------------------------*/
+
+.cta {
+  background: linear-gradient(to bottom, var(--white) 50%, var(--text-dark) 50%); /* Changed --raisin-black-1 to --text-dark */
+}
+
+.cta-card {
+  background: var(--primary-color); /* Changed from --orange-soda to --primary-color */
+  padding: var(--spacing-xl) var(--spacing-md); /* Changed to new spacing variables */
+  box-shadow: var(--shadow-medium); /* Changed to new shadow variable */
+  border-radius: var(--radius-md); /* Added border-radius */
+}
+
+.cta-card .card-content {
+  max-width: max-content;
+  margin-inline: auto;
+  margin-bottom: var(--spacing-lg); /* Changed to new spacing variable */
+}
+
+.cta-card .card-title {
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: var(--spacing-sm); /* Changed to new spacing variable */
+}
+
+.cta-card .card-text {
+  color: var(--white);
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  line-height: 1.8;
+}
+
+.cta-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs); /* Changed to new spacing variable */
+  color: var(--text-dark); /* Changed from --black to --text-dark */
+  background: var(--white);
+  box-shadow: var(--shadow-light); /* Changed to new shadow variable */
+  border-color: var(--white);
+  margin-inline: auto;
+  border-radius: var(--radius-sm); /* Added border-radius */
+  transition: var(--transition-speed); /* Ensured transition is applied */
+}
+
+.cta-btn:is(:hover, :focus) {
+  background: none;
+  color: var(--white);
+  border-color: transparent;
+}
+
+.cta-btn::before { background: var(--text-dark); } /* Changed from --black to --text-dark */
+
+
+/*-----------------------------------*/
+/* #FOOTER */
+/*-----------------------------------*/
+
+.footer {
+  background: var(--text-dark); /* Changed from --raisin-black-1 to --text-dark */
+  color: var(--white);
+  margin-bottom: 68px; /* Keep fixed if related to mobile fixed footer */
+}
+
+.footer .container { padding-inline: var(--spacing-lg); } /* Changed to new spacing variable */
+
+.footer a { color: inherit; }
+
+.footer-top {
+  padding-top: var(--spacing-xxl); /* Changed to new XXL spacing variable */
+  padding-bottom: var(--spacing-lg); /* Changed to new large spacing variable */
+}
+
+.footer-brand { margin-bottom: var(--spacing-xxl); } /* Changed to new XXL spacing variable */
+
+.footer-brand .logo { margin-bottom: var(--spacing-sm); } /* Changed to new spacing variable */
+
+.section-text {
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  line-height: 1.8;
+  margin-bottom: var(--spacing-lg); /* Changed to new large spacing variable */
+  max-width: 45ch; /* Keep character width constraint */
+}
+
+.contact-list {
+  display: grid;
+  gap: var(--spacing-sm); /* Changed to new spacing variable */
+  margin-bottom: var(--spacing-lg); /* Changed to new spacing variable */
+}
+
+.contact-link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs); /* Changed to new spacing variable */
+}
+
+.contact-link ion-icon { font-size: 18px; } /* Keep fixed if specific icon size */
+
+.contact-link :is(address, span) {
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  transition: var(--transition-speed); /* Changed to new transition variable */
+}
+
+.contact-link:is(:hover, :focus) span { color: var(--primary-color); } /* Changed from --orange-soda to --primary-color */
+
+.social-list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md); /* Changed to new spacing variable */
+}
+
+.social-list a { /* Add hover effect for social links in footer */
+    transition: var(--transition-speed);
+}
+
+.social-list a:is(:hover, :focus) {
+    color: var(--primary-color);
+}
+
+.footer-list:not(:last-child) { margin-bottom: var(--spacing-xl); } /* Changed to new spacing variable */
+
+.footer-list-title {
+  font-family: var(--ff-secondary); /* Changed to new secondary font family */
+  font-size: var(--fs-heading-3); /* Changed to new heading 3 font size */
+  font-weight: var(--fw-bold); /* Changed to new bold font weight */
+  margin-bottom: var(--spacing-sm); /* Changed to new spacing variable */
+}
+
+.footer-link {
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  padding-block: var(--spacing-xs); /* Changed to new spacing variable */
+}
+
+.footer-link:is(:hover, :focus) { color: var(--primary-color); } /* Changed from --orange-soda to --primary-color */
+
+.footer-bottom {
+  background: var(--background-medium); /* Changed from --raisin-black-2 to --background-medium */
+  padding-block: var(--spacing-md); /* Changed to new spacing variable */
+}
+
+.copyright {
+  font-size: var(--fs-body-medium); /* Changed to new body medium font size */
+  text-align: center;
+  color: var(--text-light); /* Changed copyright text color */
+}
+
+.copyright a { display: inline-block; }
+
+.copyright a:is(:hover, :focus) { color: var(--primary-color); } /* Changed from --orange-soda to --primary-color */
+
+
+/*-----------------------------------*/
+/* #MEDIA QUERIES */
+/*-----------------------------------*/
+
+/**
+ * responsive for larger than 600px screen
+ */
+
+@media (min-width: 600px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-heading-2: 1.875rem; /* Changed --fs-2 to new heading 2 font size */
+
+  }
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .container {
+    max-width: 550px;
+    margin-inline: auto;
+  }
+
+  .has-scrollbar {
+    gap: var(--spacing-md); /* Changed to new spacing variable */
+    margin-inline: calc(-1 * var(--spacing-md)); /* Adjusted calc to new spacing variable */
+    padding-inline: var(--spacing-md); /* Changed to new spacing variable */
+    scroll-padding-left: var(--spacing-md); /* Changed to new spacing variable */
+  }
+
+  .has-scrollbar > li { min-width: calc(50% - var(--spacing-xs) - 2px); } /* Adjusted calc, accounting for gap and half a border if any */
+
+
+  /**
+   * SERVICE
+   */
+
+  .service-list > li { width: calc(50% - var(--spacing-sm)); } /* Adjusted calc to new spacing variable */
+
+
+  /**
+   * PROPERTY
+   */
+
+  .property .container {
+    max-width: unset;
+    padding-inline: var(--spacing-md); /* Changed to new spacing variable */
+  }
+
+
+  /**
+   * CTA
+   */
+
+  .cta-card { --fs-heading-2: 1.5rem; } /* Changed --fs-2 to new heading 2 font size */
+
+
+  /**
+   * FOOTER
+   */
+
+  .footer-link-box {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md); /* Changed to new spacing variable */
+  }
+
+}
+
+
+/**
+ * responsive for larger than 768px screen
+ */
+
+@media (min-width: 768px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-heading-1: 2.5rem; /* Changed --fs-1 to new heading 1 font size */
+    --fs-body-medium: 0.938rem; /* Changed --fs-5 to new body medium font size */
+    --fs-body-small: 0.875rem; /* Changed --fs-6 to new body small font size */
+
+  }
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .container { max-width: 720px; }
+
+  .btn {
+    --fs-body-medium: 1rem; /* Adjusted button font size using new variable */
+    padding: var(--spacing-xs) var(--spacing-lg); /* Changed to new spacing variables */
+  }
+
+
+  /**
+   * HEADER
+   */
+
+  .header-top { padding-block: var(--spacing-xxs); } /* Changed to new spacing variable */
+
+  .header-top .wrapper { margin-left: auto; }
+
+  .header-top-social-list { gap: var(--spacing-xs); } /* Changed to new spacing variable */
+
+  .header-top-social-link { font-size: 1rem; }
+
+  .header-top-btn { padding: var(--spacing-xs) var(--spacing-md); } /* Changed to new spacing variables */
+
+  .header-bottom-actions {
+    all: unset; /* Keep unset for resetting */
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs); /* Changed to new spacing variable */
+  }
+
+  .header-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header-bottom-actions-btn ion-icon { margin-bottom: 0; }
+
+  .header-bottom-actions-btn span { display: none; }
+
+  .header-bottom-actions-btn {
+    background: var(--white);
+    width: 50px; /* Keep fixed */
+    height: 50px; /* Keep fixed */
+    box-shadow: var(--shadow-medium); /* Changed to new shadow variable */
+    border-radius: var(--radius-circle); /* Added for consistency */
+  }
+
+
+  /**
+   * HERO
+   */
+
+  .hero-content { max-width: 400px; }
+
+
+  /**
+   * ABOUT
+   */
+
+  .about .section-title { max-width: 30ch; }
+
+  .about-text { max-width: 55ch }
+
+  .about-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+
+  /**
+   * FEATURES
+   */
+
+  .features-list > li { width: calc(33.33% - var(--spacing-sm) - 1px); } /* Adjusted calc with new spacing variable */
+
+  .features-card { gap: var(--spacing-md); } /* Changed to new spacing variable */
+
+  .features-card .card-icon {
+    width: 80px; /* Keep fixed */
+    height: 80px; /* Keep fixed */
+    font-size: 32px; /* Keep fixed */
+  }
+
+  .features-card .card-title { --fs-body-large: 1.125rem; } /* Changed --fs-6 to new body large font size */
+
+
+  /**
+   * BLOG
+   */
+
+  .blog-card { --fs-caption: 0.875rem; } /* Changed --fs-7 to new caption font size */
+
+  .blog-title { font-size: 1.25rem; }
+
+  .blog .card-meta-list { gap: var(--spacing-lg); } /* Changed to new spacing variable */
+
+
+  /**
+   * CTA
+   */
+
+  .cta-card { --fs-heading-2: 1.625rem; } /* Changed --fs-2 to new heading 2 font size */
+
+
+  /**
+   * FOOTER
+   */
+
+  .footer { margin-bottom: 0; }
+
+}
+
+
+/**
+ * responsive for larger than 992px screen
+ */
+
+@media (min-width: 992px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-heading-1: 3.125rem; /* Changed --fs-1 to new heading 1 font size */
+    --fs-heading-4: 1.375rem; /* Changed --fs-4 to new heading 4 font size */
+
+  }
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .container { max-width: 970px; }
+
+  .btn { padding: var(--spacing-sm) var(--spacing-lg); } /* Changed to new spacing variables */
+
+
+  /**
+   * HEADER
+   */
+
+  .header-top-list,
+  .header-top .wrapper { gap: var(--spacing-lg); } /* Changed to new spacing variable */
+
+
+  /**
+   * HERO
+   */
+
+  .hero-content {
+    max-width: unset;
+    margin-bottom: 0;
+  }
+
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+
+  /**
+   * ABOUT
+   */
+
+  .about .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--spacing-xl); /* Changed to new spacing variable */
+  }
+
+  .about-banner { margin-bottom: 0; }
+
+  .about-banner > img { width: 100%; }
+
+
+  /**
+   * SERVICE
+   */
+
+  .service-list > li { width: calc(33.33% - var(--spacing-md)); } /* Adjusted calc to new spacing variable */
+
+
+  /**
+   * PROPERTY
+   */
+
+  .property-card .card-content { padding-inline: var(--spacing-lg); } /* Changed to new spacing variable */
+
+  .card-footer { padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg); } /* Changed to new spacing variables */
+
+
+  /**
+   * FEATURES
+   */
+
+  .features-list { column-gap: var(--spacing-lg); } /* Changed to new spacing variable */
+
+  .features-list > li { width: calc(25% - var(--spacing-lg) - 2px); } /* Adjusted calc to new spacing variable */
+
+
+  /**
+   * BLOG
+   */
+
+  .blog-title { font-size: 1.375rem; }
+
+
+  /**
+   * CTA
+   */
+
+  .cta-card {
+    --fs-heading-2: 1.875rem; /* Changed --fs-2 to new heading 2 font size */
+    --fs-body-medium: 1rem; /* Changed --fs-5 to new body medium font size */
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-xl); /* Changed to new spacing variable */
+  }
+
+  .cta-card :is(.card-content, .cta-btn) { margin: 0; }
+
+
+  /**
+   * FOOTER
+   */
+
+  .footer-top .container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    max-width: 300px;
+    margin-bottom: 0;
+  }
+
+  .footer-link-box { flex-basis: 550px; }
+
+}
+
+
+/**
+ * responsive for larger than 1200px screen
+ */
+
+@media (min-width: 1200px) {
+
+  /**
+   * CUSTOM PROPERTY
+   */
+
+  :root {
+
+    /**
+     * typography
+     */
+
+    --fs-heading-2: 2.75rem; /* Changed --fs-2 to new heading 2 font size */
+    --fs-heading-4: 1.5rem; /* Changed --fs-4 to new heading 4 font size */
+
+  }
+
+
+  /**
+   * REUSED STYLE
+   */
+
+  .container { max-width: 1200px; }
+
+  .has-scrollbar > li { min-width: calc(33.33% - var(--spacing-md) - 2px); } /* Adjusted calc to new spacing variable */
+
+
+  /**
+   * HEADER
+   */
+
+  .header-bottom { padding-block: var(--spacing-lg); } /* Changed to new spacing variable */
+
+  .header-bottom-actions-btn:last-child,
+  .navbar-top,
+  .overlay { display: none; }
+
+  .navbar,
+  .navbar.active { all: unset; }
+
+  .navbar-list {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg); /* Changed to new spacing variable */
+  }
+
+  .navbar-link {
+    color: var(--text-dark); /* Changed from --dark-jungle-green to --text-dark */
+    --fs-body-large: 1.125rem; /* Changed --fs-5 to new body large font size */
+    text-transform: capitalize;
+  }
+
+  .header { padding-bottom: 114px; } /* Keep fixed if necessary for layout */
+
+  .header-bottom {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+  }
+
+  .header.active .header-bottom {
+    position: fixed;
+    bottom: auto;
+    top: -94px; /* Keep fixed if necessary for animation */
+    padding-block: var(--spacing-md); /* Changed to new spacing variable */
+    box-shadow: var(--shadow-heavy); /* Changed to new shadow variable */
+    animation: slideDown var(--transition-speed) forwards; /* Changed transition variable */
+  }
+
+  @keyframes slideDown {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+
+
+  /**
+   * HERO
+   */
+
+  .hero-text {
+    padding-left: var(--spacing-lg); /* Changed to new spacing variable */
+    max-width: 450px;
+    margin-bottom: var(--spacing-lg); /* Changed to new spacing variable */
+  }
+
+
+  /**
+   * FEATURES
+   */
+
+  .features-card .card-icon {
+    width: 100px; /* Keep fixed */
+    height: 100px; /* Keep fixed */
+    font-size: 45px; /* Keep fixed */
+  }
+
+  .features-card .card-title { --fs-heading-3: 1.375rem; } /* Changed --fs-6 to new heading 3 font size */
+
+
+  /**
+   * CTA
+   */
+
+  .cta-card {
+    --fs-heading-2: 2.25rem; /* Changed --fs-2 to new heading 2 font size */
+    padding-inline: var(--spacing-xl); /* Changed to new spacing variable */
+  }
+
+
+  /**
+   * FOOTER
+   */
+
+  .footer { --fs-body-medium: 1rem; } /* Changed --fs-5 to new body medium font size */
+
+  .footer-link-box { flex-basis: 700px; }
+
+}
